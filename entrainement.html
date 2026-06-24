@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMIBA - Équipe de Basket EMIT</title>
+    <style>
+        /* Styles Généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            color: #1a365d;
+        }
+
+        /* En-tête / Navigation */
+        header {
+            background-color: #ffffff;
+            color: #0056b3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            box-shadow: 0 2px 10px rgba(0, 86, 179, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #0056b3;
+        }
+
+        .logo span {
+            color: #4a90e2;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1a365d;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #0056b3;
+        }
+
+        /* Section Principale (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #0056b3 0%, #002d62 100%);
+            color: #ffffff;
+            padding: 80px 8%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: #4a90e2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .badge {
+            background-color: #ffffff;
+            color: #0056b3;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Section Planning / Entraînements */
+        .schedule-section {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: #0056b3;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #4a90e2;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-days {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .day-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #0056b3;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 86, 179, 0.15);
+        }
+
+        .day-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0056b3;
+        }
+
+        /* Styles pour l'emplacement photo */
+        .day-photo {
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #e6f0fa;
+        }
+
+        .day-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Permet de remplir la zone sans déformer l'image */
+            display: block;
+        }
+
+        .time {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a365d;
+            background-color: #e6f0fa;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        /* Pied de page */
+        footer {
+            background-color: #002d62;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête -->
+    <header>
+        <div class="logo">𝔼𝕄𝕀𝔹𝔸<span>.</span></div>
+        <nav>
+            <ul>
+                <a href="index.html#evenement" class="btn">← Retour </a>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section Présentation -->
+    <section class="hero">
+        <span class="badge">École EMIT</span>
+        <h1>
+            <span>𝙴</span>mit <span>𝙼𝙸</span>lalao
+            <span>𝙱𝙰</span>sket
+        </h1>
+        <p>Rejoignez l'élite, perfectionnez votre jeu et défendez les couleurs de notre école sur le terrain.</p>
+    </section>
+
+    <!-- Section Horaires des Entraînements -->
+    <section class="schedule-section">
+        <h2 class="section-title">4 Entraînements par Semaine</h2>
+        
+        <div class="grid-days">
+            <!-- Lundi -->
+            <div class="day-card">
+                <div class="day-name">Lundi</div>
+                <div class="day-photo">
+                    <img src="/storage/emulated/0/emiba 11/assets/img/Lundi.jpg" alt="Entraînement Lundi">
+                </div>
+                <div class="time">12h00</div>
+            </div>
+
+            <!-- Mardi -->
+            <div class="day-card">
+                <div class="day-name">Mardi</div>
+                <div class="day-photo">
+                    <img src="/storage/emulated/0/emiba 11/assets/img/Mardi.jpg" alt="Entraînement Mardi">
+                </div>
+                <div class="time">12h00</div>
+            </div>
+
+            <!-- Jeudi -->
+            <div class="day-card">
+                <div class="day-name">Jeudi</div>
+                <div class="day-photo">
+                    <img src="/storage/emulated/0/emiba 11/assets/img/Jeudi.jpg" alt="Entraînement Jeudi">
+                </div>
+                <div class="time">12h00</div>
+            </div>
+
+            <!-- Vendredi -->
+            <div class="day-card">
+                <div class="day-name">Vendredi</div>
+                <div class="day-photo">
+                    <img src="/storage/emulated/0/emiba 11/assets/img/Vendredi.jpg" alt="Entraînement Vendredi">
+                </div>
+                <div class="time">12h00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2026 EMIBA - Équipe de Basket-ball de l'EMIT.</p>
+    </footer>
+
+</body>
+</html>

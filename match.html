@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchs de Préparation - EMIBA</title>
+    <!-- Google Fonts pour un style très sportif -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    
+    <style>
+        /* Variables de couleur (Bleu, Blanc, Noir) */
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #002d62;
+            --deep-black: #111111;
+            --pure-white: #ffffff;
+            --light-gray: #f4f7fc;
+            --text-gray: #aaaaaa;
+        }
+
+        /* Styles Généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--pure-white);
+            overflow-x: hidden;
+        }
+
+        /* En-tête / Barre de navigation */
+        header {
+            background-color: rgba(17, 17, 17, 0.95);
+            border-bottom: 2px solid var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--pure-white);
+        }
+
+        .logo span {
+            color: var(--primary-blue);
+        }
+
+        .back-btn {
+            background-color: var(--primary-blue);
+            color: var(--pure-white);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* Section Hero (Présentation) */
+        .hero {
+            background: linear-gradient(180deg, rgba(0, 45, 98, 0.4) 0%, var(--deep-black) 100%), 
+                        url('https://unsplash.com') no-repeat center center/cover;
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+        }
+
+        .hero p {
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* Section Matchs */
+        .matches-section {
+            padding: 40px 5% 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--primary-blue);
+            padding-left: 15px;
+        }
+
+        /* Container des cartes de match */
+        .matches-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .match-bg-thumb {
+    position: absolute;
+    top: 10px; /* Décalage du haut */
+    right: 15px; /* Aligné à droite */
+    width: 60px; /* Largeur réduite */
+    height: 60px; /* Hauteur réduite */
+    border-radius: 8px; /* Bords un peu arrondis */
+    object-fit: cover;
+    opacity: 0.6; /* Plus visible puisqu'elle ne gêne plus le texte */
+    z-index: 1;
+}
+
+
+        /* Carte de Match Individuelle */
+        .match-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #222222 100%);
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-blue);
+        }
+
+        /* Partie supérieure : Infos (Date, Lieu, Statut) */
+        .match-header {
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .match-date {
+            color: var(--primary-blue);
+        }
+
+        .match-status {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+        }
+
+        .status-upcoming { background-color: var(--dark-blue); color: var(--pure-white); }
+        .status-finished { background-color: #333; color: #888; }
+
+        /* Partie centrale : Confrontation (Équipes et Score/Heure) */
+        .match-body {
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .team {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-logo {
+            width: 70px;
+            height: 70px;
+            background-color: #2a2a2a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #444;
+        }
+
+        .team-logo i {
+            font-size: 35px;
+            color: var(--pure-white);
+        }
+
+        /* Mettre en valeur l'EMIBA */
+        .team.emiba .team-logo {
+            border-color: var(--primary-blue);
+            background-color: var(--dark-blue);
+        }
+
+        .team-name {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Centre de la carte : Score ou Heure */
+        .match-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vs {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .match-time {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--pure-white);
+            background-color: #111;
+            padding: 5px 15px;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+
+        .match-score {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--pure-white);
+        }
+
+        .match-score span {
+            color: var(--primary-blue);
+        }
+
+        /* Pied de page */
+        footer {
+            background-color: #0d0d0d;
+            border-top: 1px solid #222;
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        /* Responsive Design pour Tablettes et Mobiles [1] */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 30px; }
+            .match-body { flex-direction: column; gap: 25px; }
+            .match-center { order: 2; margin: 15px 0; }
+            .team:nth-child(1) { order: 1; }
+            .team:nth-child(3) { order: 3; }
+            .team-logo { width: 60px; height: 60px; }
+            .team-logo i { font-size: 30px; }
+        }
+            .day-photo img {
+    width: 300px;      /* largeur */
+    height: 400px;     /* hauteur */
+    object-fit: cover;
+    border-radius: 10px;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Barre de Navigation -->
+    <header>
+        <div class="logo">EMIBA<span>.</span></div>
+          <a href="index.html#evenement" class="back-btn">← Retour</a> 
+      
+                
+                
+            
+    </header>
+
+    <!-- Zone d'introduction (Hero) -->
+    <section class="hero">
+        <h1>Matchs de <span>Préparation</span></h1>
+        <p>Suivez la montée en puissance de l'équipe à travers nos matchs amicaux et tests de préparation avant les grandes échéances universitaires.</p>
+    </section>
+
+    <!-- Liste des Matchs -->
+    <section class="matches-section">
+        <h2 class="section-title">Calendrier des Rencontres</h2>
+
+        <div class="matches-grid">
+
+            <!-- MATCH 1 : À venir -->
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-date"><i class="bi bi-calendar3"></i> Dimanche 07 Fevrier 2026</div>
+                    <div class="match-location"><i class="bi bi-geo-alt"></i> Gymanse couvert Ambatomena </div>
+                    <span class="match-status status-upcoming">Deja passée</span>
+                </div>
+                <div class="match-body">
+                    <!-- Équipe Domicile (EMIBA) -->
+                    <div class="team emiba">
+                        <div class="day-photo">
+                          <img src="/storage/emulated/0/emiba 11/assets/img/EGSS.jpg" alt="Match 1"
+                        <div class="team-name">EMIBA (EMIT)</div>
+                    </div>
+                    <!-- Centre (Heure du match) -->
+                    <div class="match-center">
+                        <div class="vs">VS</div>
+                        <div class="match-time">15h30</div>
+                    </div>
+                    <!-- Équipe Extérieur -->
+                    <div class="team">
+                        <div class="day-photo">
+                          <img src="/storage/emulated/0/emiba 11/assets/img/Pp4.jpg" alt="match 1"
+                        <div class="team-name">EGSS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MATCH 2 : Terminé -->
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-date"><i class="bi bi-calendar3"></i> Samedi 14 Fevrier 2026</div>
+                    <div class="match-location"><i class="bi bi-geo-alt"></i> Gymanse couvert Ambatomena </div>
+                    <span class="match-status status-upcoming">Deja passée</span>
+                </div>
+                <div class="match-body">
+                    <!-- Équipe Domicile (EMIBA) -->
+                    <div class="team emiba">
+                        <div class="day-photo">
+                          <img src="/storage/emulated/0/emiba 11/assets/img/ENI 1.jpg" alt="Match de préparation 2"
+                        <div class="team-name">EMIBA (EMIT)</div>
+                        </div>
+                    <!-- Centre (Heure du match) -->
+                    <div class="match-center">
+                        <div class="vs">VS</div>
+                        <div class="match-time">15h30</div>
+                    </div>
+                    <!-- Équipe Extérieur -->
+                    <div class="team">
+                        <div class="day-photo">
+                          <img src="/storage/emulated/0/emiba 11/assets/img/ENI.jpg" alt="Match de préparation 2"
+                        </div>
+                        <div class="team-name">ENI</div>
+                    </div>
+                </div>
+            </div>
+<!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2026 EMIBA - Équipe de Basket-ball de l'EMIT. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

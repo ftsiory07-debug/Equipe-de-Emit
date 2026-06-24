@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMIBA - 45ème Anniversaire</title>
+    <link rel="stylesheet" href="styletournoi.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+       /* ---- CONFIGURATION GÉNÉRALE & COULEURS (Noir, Bleu, Blanc) ---- */
+:root {
+    --bleu-principal: #0056b3; /* Bleu sportif */
+    --noir-fond: #121212;      /* Noir moderne pour le fond */
+    --noir-carte: #1e1e1e;     /* Noir légèrement plus clair pour les cartes */
+    --blanc: #ffffff;
+    --gris-clair: #f4f4f4;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--noir-fond);
+    color: var(--blanc);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- EN-TÊTE DE COULEUR BLEU (NAVBAR) ---- */
+header {
+    background-color: var(--bleu-principal);
+    display: flex;
+    justify-content: space-between; /* Espace entre le bouton à gauche et le logo à droite */
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header .logo {
+    color: var(--blanc);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header .logo span {
+    color: var(--noir-fond); /* Le point final utilise le noir de fond */
+}
+
+/* Bouton Accueil à gauche */
+header .btn {
+    background-color: var(--blanc);
+    color: var(--bleu-principal);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+header .btn:hover {
+    background-color: var(--noir-fond);
+    color: var(--blanc);
+}
+
+/* ---- SECTION HERO ---- */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('assets/img/fond-hero.jpg') center/cover no-repeat;
+    animation: fadeInDown 1s ease-out; /* Animation d'apparition du Hero */
+}
+
+.badge {
+    background-color: var(--bleu-principal);
+    color: var(--blanc);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* ---- SECTION MATCHS & IMAGES REDIMENSIONNÉES ---- */
+.section-title {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.matches {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--noir-carte);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 1s ease-out; /* Animation des cartes au chargement */
+}
+
+/* Effet au survol des cartes */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 86, 179, 0.4); /* Reflet bleu au survol */
+}
+
+/* Taille stricte des photos : 300px par 300px */
+.card img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover; /* Empêche la déformation de l'image */
+    display: block;
+}
+
+.info {
+    padding: 20px;
+    max-width: 300px; /* S'aligne à la largeur de la photo */
+}
+
+.tag {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tag.home { background-color: var(--bleu-principal); color: var(--blanc); }
+.tag.away { background-color: #555; color: var(--blanc); }
+
+.date {
+    color: #bbb;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.date i {
+    color: var(--bleu-principal);
+    margin-right: 5px;
+}
+
+/* ---- FOOTER ---- */
+footer {
+    background-color: #0b0b0b;
+    text-align: center;
+    padding: 20px;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* ---- ENSEMBLE DES ANIMATIONS (KEYFRAMES) ---- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">EMIBA<span>.</span></div>
+    <a href="index.html#evenement" class="btn">← Retour </a>
+    
+</header>
+
+<section class="hero">
+    <span class="badge">RÉSULTATS OFFICIELS</span>
+    <h1>45ÈME ANNIVERSAIRE <br> ENS FIANARANTSOA</h1>
+    <p>Revivez la  finale exceptionnelle du tournoi de Basketball organisé pas l'𝐄𝐍𝐒 <span>Tournoi ENS Champions Fest</span> double victoir ,c' est à dire double titre de 𝚌𝚑𝚊𝚖𝚙𝚒𝚘𝚗 𝚎𝚝 𝚌𝚑𝚊𝚖𝚙𝚒𝚘𝚗𝚗𝚎 pour notre ecole .</p>
+</section>
+
+<section class="section-title">
+    <h2>CALENDRIER DES MATCHS</h2>
+    <p>Retrouvez ci-dessous les prochaines rencontres programmées.</p>
+</section>
+
+<section class="matches">
+    <div class="card">
+        <img src="assets/img/Ens1.jpg" alt="match">
+        <div class="info">
+            <span class="tag home">Match à domicile</span>
+            <h3>EMIBA vs ENS (Femme)</h3>
+            <p>Tournoi ENS Champions Fest</p>
+            <div class="date">
+                <i class="fa-solid fa-calendar"></i> 7 Juin 2026
+                <i class="fa-solid fa-clock"></i> 16h00
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="assets/img/Ens2.jpg" alt="match">
+        <div class="info">
+            <span class="tag away">Extérieur</span>
+            <h3>EMIBA vs ENS (Homme)</h3>
+            <p>Tournoi ENS Champions Fest</p>
+            <div class="date">
+                <i class="fa-solid fa-calendar"></i> 7 Juin 2026
+                <i class="fa-solid fa-clock"></i> 18h30
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 EMIBA - 𝙴𝚖𝚒𝚝 𝙼𝙸𝚕𝚊𝚕𝚊𝚘 𝙱𝙰𝚜𝚔𝚎𝚝.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
